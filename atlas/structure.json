@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "a694ede4636293369017aa9bd059ba5aa9632028e6e6ec12a0186bc94afc8677",
+          "hash": "7226310f00890132e31c6a19f1581f9d9b5e463176fd9168e7d41fd38f2e1ee7",
           "path": ".github/workflows/ci.yml"
         }
       ],
@@ -398,9 +398,9 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8055ea3e1a53caae54736598e3d60d4f330f094e",
+    "commit": "f80547d2eb36628fd4140205fec846bd1ba10b47",
     "tracked": 16
   },
   "landings": [
@@ -415,7 +415,20 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "studio-harness",
+      "path": "package.json",
+      "private": true,
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "0.0.0"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [],
+  "packageFacts": 1,
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
   "testFiles": 1,
