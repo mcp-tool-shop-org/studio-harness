@@ -12,6 +12,7 @@ on:
       - "capabilities.json"
       - "package.json"
       - "package-lock.json"
+      - "eslint.config.mjs"
       - "atlas/**"
       - ".github/workflows/**"
   # No paths filter on pull requests, deliberately: this workflow emits the required status check, and a PR that
@@ -49,8 +50,14 @@ jobs:
       - name: Scan tracked files (class patterns only)
         run: npm run scan
 
-      - name: Unit tests
+      - name: Lint (zero warnings)
+        run: npm run lint
+
+      - name: Unit and property fuzz tests
         run: npm test
+
+      - name: Dependency audit
+        run: npm audit
 
       # Cross tests run once pins.json lists tools (the harness PR). Until then, the fetch and cross steps are skipped.
       - name: Count pinned tools

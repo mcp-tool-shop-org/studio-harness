@@ -65,17 +65,23 @@ export const CLASS_PATTERNS = [
 // The domain label after '@' must start with a letter, so package specifiers (pkg@1.2.3-beta.rc) never match.
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9.-]*\.[A-Za-z]{2,}/g;
 const B64_RUN_RE = /[A-Za-z0-9+/]{40,}={0,2}/g;
-const PRINTABLE_RE = /^[\x09\x0a\x0d\x20-\x7e]+$/;
+const PRINTABLE_RE = /^[\t\n\r\x20-\x7e]+$/;
+
+function decodePercentView(ln) {
+  return ln.replace(/(?:%[0-9A-Fa-f]{2})+/g, (seq) => {
+    try {
+      return decodeURIComponent(seq);
+    } catch {
+      return seq.replace(/%[0-7][0-9A-Fa-f]/g, (ch) => decodeURIComponent(ch));
+    }
+  });
+}
 
 /** The line as written, percent-decoded, and each base64 run that decodes to printable text. */
 function views(ln) {
   const out = [ln];
   if (/%[0-9A-Fa-f]{2}/.test(ln)) {
-    try {
-      out.push(decodeURIComponent(ln));
-    } catch {
-      // a stray '%' that isn't an escape: the line as written is still scanned
-    }
+    out.push(decodePercentView(ln));
   }
   for (const m of ln.matchAll(B64_RUN_RE)) {
     if (/^[0-9a-fA-F]+$/.test(m[0])) continue; // a hex digest, not base64 text
