@@ -87,7 +87,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "cd279cdf3d8ab4bb01408e8667b1ca7a01408290182ffd3045f19caadebdb937",
+          "hash": "f60ad993053355a7d5b1720c889b2f1925e82bacb963acce2be30ddc3635e1ca",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -147,7 +147,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "e1a84486517dd7f5f851b834dfab057a77b14e7c356a8e8d1a2f2715e4d736ca",
+          "hash": "568d9441ac160230215691129ef741eeb4ad3090c3825e66bb2860c939cbd7a9",
           "path": "package.json"
         },
         {
@@ -247,7 +247,7 @@
               "purl": "pkg:npm/fast-check"
             }
           ],
-          "path": "tests/unit/fuzz.property.test.mjs",
+          "path": "tests/unit/fuzz.property.test.js",
           "testFramework": "node --test"
         },
         {
@@ -275,7 +275,7 @@
   ],
   "doors": [
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -436,10 +436,23 @@
           "job": "ci",
           "matched": true,
           "path": "tests/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "tests/unit/fuzz.property.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "tests/unit/scan.test.mjs",
           "runKind": "executes"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -586,7 +599,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "baf79605cd1bb8efeb43b24d6f5a01b16630e2cf",
+    "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
     "tracked": 21
   },
   "landings": [
