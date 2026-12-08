@@ -30,7 +30,7 @@ npx --yes @dogfood-lab/atlas@1.28.0 check
 
 ## Fuzzing
 
-Property-based fuzzing runs as part of `npm test` via `fast-check` in `tests/unit/fuzz.property.test.mjs`, exercising `scripts/scan.mjs` across arbitrary strings, line-ending variants, percent/base64-encoded bypasses, prototype-named keys, and pathological inputs.
+Property-based fuzzing runs as part of `npm test` via `fast-check` in `tests/unit/fuzz.property.test.js`, exercising `scripts/scan.mjs` across arbitrary strings, line-ending variants, percent/base64-encoded bypasses, prototype-named keys, and pathological inputs.
 
 ## Pull Request Workflow
 

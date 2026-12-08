@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test": "node --test \"tests/unit/**/*.test.mjs\" \"tests/unit/**/*.test.js\"",
     "scan": "node scripts/scan.mjs",
     "lint": "eslint . --max-warnings 0"
   },

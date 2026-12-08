@@ -96,8 +96,13 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 4,
-        "lines": 85,
+        "commits": 1,
+        "lines": 13,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 5,
+        "lines": 94,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -117,22 +122,27 @@
       },
       {
         "commits": 1,
+        "lines": 40,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 3,
+        "lines": 40,
         "path": "README.md"
       },
       {
-        "commits": 2,
-        "lines": 22,
+        "commits": 3,
+        "lines": 52,
         "path": "SECURITY.md"
       },
       {
-        "commits": 4,
-        "lines": 95,
+        "commits": 5,
+        "lines": 115,
         "path": "atlas/README.md"
       },
       {
@@ -141,18 +151,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 200,
+        "commits": 5,
+        "lines": 286,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 399,
+        "commits": 5,
+        "lines": 438,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 472,
+        "commits": 5,
+        "lines": 741,
         "path": "atlas/structure.json"
       },
       {
@@ -177,12 +187,17 @@
       },
       {
         "commits": 1,
-        "lines": 16,
+        "lines": 21,
+        "path": "eslint.config.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 1060,
         "path": "package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 15,
+        "commits": 2,
+        "lines": 24,
         "path": "package.json"
       },
       {
@@ -191,9 +206,14 @@
         "path": "pins.json"
       },
       {
-        "commits": 2,
-        "lines": 168,
+        "commits": 3,
+        "lines": 186,
         "path": "scripts/scan.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 116,
+        "path": "tests/unit/fuzz.property.test.mjs"
       },
       {
         "commits": 2,
@@ -206,9 +226,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T15:08:34.419Z",
+  "generatedAt": "2026-12-08T15:12:12.757Z",
   "generatedFrom": {
-    "commit": "baf79605cd1bb8efeb43b24d6f5a01b16630e2cf"
+    "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -229,7 +249,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:22-05:00",
+    "headDate": "2026-12-08T10:10:24-05:00",
     "inScopeFiles": 26,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -238,7 +258,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:22.000Z",
+    "since": "2026-06-11T15:10:24.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
