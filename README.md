@@ -1,6 +1,7 @@
 # studio-harness
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/studio-harness/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/studio-harness)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17769/badge)](https://www.bestpractices.dev/projects/17769)
 
 The integration harness for the trio, [Attestia](https://github.com/mcp-tool-shop-org/attestia), [Cognate](https://github.com/mcp-tool-shop-org/cognate) and [RepoMesh](https://github.com/mcp-tool-shop-org/repomesh), plus [interlock](https://github.com/mcp-tool-shop-org/interlock).
 It holds no tool code and no real records. Each tool keeps its own repo, releases and Trusted Publishing. This repo
