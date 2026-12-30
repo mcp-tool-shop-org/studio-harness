@@ -13,9 +13,9 @@ pins each one to an exact commit and tests them together.
 - `scripts/scan.mjs`: a class-pattern scanner run on every tracked file in CI. It flags home and machine paths,
   personal emails, unhashed account ids, tokens, XRPL seeds, JWTs, private keys and tailnet hosts, and reports
   file:line:class only.
-- `tests/`: unit tests here, and cross-tool tests against the pinned tools as they land.
-
-The harness, fixtures and cross tests are added by pull request. The plan is in `docs/`.
+- `tests/cross/` runs a synthetic Interlock receipt through Cognate's run bridge, RepoMesh's
+  canonicalizer and event schema, and Attestia's in-memory event store. The test checks both
+  event signatures and the stored chain. It makes no ledger posts and requires no GPU.
 
 ## Rules
 
@@ -30,7 +30,17 @@ The harness, fixtures and cross tests are added by pull request. The plan is in 
 npm ci
 npm test
 npm run scan
+node scripts/fetch-pins.mjs
+npm run cross
 ```
+
+Use Node 22+, pnpm 10 and uv with Python 3.13. The fetch step builds only the required
+workspaces and installs Interlock from its frozen lock. Each checkout is cached under
+`.pins/<tool>/<sha>`. The replay runs offline. Missing pins or changed tracked sources fail CI.
+
+To test a candidate, set `OVERRIDE` to `tool=<40-character lowercase commit SHA>` for both
+commands, or provide the same value as the CI workflow's `override` input. Use a reviewed
+commit from the named public repository. The checked-in baseline stays unchanged.
 
 ## License
 

@@ -18,33 +18,51 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 3,
       "assigned": 0,
-      "changed": 2,
-      "moved": 1,
-      "parts": 2,
+      "changed": 5,
+      "moved": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs tests/unit/fuzz.property.test.js and tests/unit/scan.test.mjs.",
+        "sentence": "CI now also runs scripts/fetch-pins.mjs, tests/cross/ and tests/unit/pins.test.mjs.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "tests/unit/fuzz.property.test.js",
-          "tests/unit/scan.test.mjs"
+          "scripts/fetch-pins.mjs",
+          "tests/cross/",
+          "tests/unit/pins.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".pins is now written by scripts/fetch-pins.mjs.",
+        "subjects": [
+          ".pins",
+          "scripts/fetch-pins.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "pins.json is now also read by scripts/fetch-pins.mjs and tests/unit/pins.test.mjs.",
+        "subjects": [
+          "pins.json",
+          "scripts/fetch-pins.mjs",
+          "tests/unit/pins.test.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file moved and 2 changed content, across 2 parts.",
+        "sentence": "3 files added and 5 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "baf79605cd1bb8efeb43b24d6f5a01b16630e2cf",
-      "generatedAt": "2026-12-08T15:08:34.419Z"
+      "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
+      "generatedAt": "2026-12-08T15:12:12.757Z"
     },
     "unchanged": false
   },
@@ -53,9 +71,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
+  "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
   "defaultBranch": "main",
-  "derived": "5 parts, mostly JavaScript (4 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.",
+  "derived": "5 parts, mostly JavaScript (7 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
     {
       "checks": [
@@ -82,28 +100,32 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
         }
       ],
       "runs": [
+        "scripts/fetch-pins.mjs",
         "scripts/scan.mjs",
+        "tests/cross/",
         "tests/unit/fuzz.property.test.js",
+        "tests/unit/pins.test.mjs",
         "tests/unit/scan.test.mjs"
       ],
-      "runsCount": 3,
-      "runsMore": 0,
+      "runsCount": 6,
+      "runsMore": 3,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request to main",
         "on a push to main touching 11 paths",
         "or by hand"
-      ]
+      ],
+      "untracked": ".pins/, which is not tracked"
     },
     {
       "checks": [],
@@ -135,9 +157,12 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T15:12:12.757Z",
+  "generatedAt": "2026-12-30T08:31:14.238Z",
   "limits": [
-    "1 read uses a path built at run time and is not named here.",
+    "1 import could not be resolved: `tests/cross/run.test.mjs` imports a path built at run time.",
+    "4 reads use paths built at run time and are not named here.",
+    "1 write goes to places this repository does not track, so it is not listed as generated.",
+    "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -155,13 +180,13 @@
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
-    "scripts/scan.mjs"
+    "scripts/fetch-pins.mjs"
   ],
   "summary": "Integration harness for Attestia, Cognate, RepoMesh and interlock, tested together at pinned commits.",
   "summaryFrom": "person",
-  "testFiles": 2,
+  "testFiles": 4,
   "testedBy": {
-    "scripts": 2
+    "scripts": 4
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

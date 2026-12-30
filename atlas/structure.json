@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "9a3e337f292102c66a61867628493ca3a6cbf194520138a4c58befb0f0a12b06",
+          "hash": "86a1b788546a428255bb00aec10a93ce5dcaf339654f9f11e752ea779c7a919c",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -95,7 +95,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "7577b3440fc5ee8daca389dfba4a2d6401db497450fdeff8b10119444469a535",
+          "hash": "59617b263ad3361fdb37dd917e8bd5b6451e80f009b5661933b17c895b714c00",
           "path": "README.md"
         },
         {
@@ -143,15 +143,15 @@
           "path": "eslint.config.mjs"
         },
         {
-          "hash": "748a4e99e3c8809eda3bd9aa3b36b67186512cf4ffde2eec691ebe564575dfe4",
+          "hash": "24c8ef44aceb48be912f215fbd5146dbb1a40881a0451cd2f6e2eb33756b261f",
           "path": "package-lock.json"
         },
         {
-          "hash": "568d9441ac160230215691129ef741eeb4ad3090c3825e66bb2860c939cbd7a9",
+          "hash": "c193d877d4a36010abdd923616ce80f911d98ab3d1d420cefae58d32861f4eb7",
           "path": "package.json"
         },
         {
-          "hash": "61468467448a94c5c6ced36d05894d7ba2e2f7501ca84270a30da1cd18a3c713",
+          "hash": "24985278629060c9196ac480d427ef7ebe9f03dc5290a6dc2b9cabd06a0960fc",
           "path": "pins.json"
         }
       ],
@@ -167,13 +167,46 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
-      "dynamicSpawns": 0,
+      "dynamicReads": 4,
+      "dynamicSpawns": 2,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "entry": "pinnedSources",
+          "entryRule": 1,
+          "exports": [
+            "pinnedSources",
+            "selectPins"
+          ],
+          "failurePaths": [
+            {
+              "in": "selectPins",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "selectPins",
+              "kind": "throw",
+              "line": 19
+            },
+            {
+              "in": "selectPins",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "pinnedSources",
+              "kind": "throw",
+              "line": 55
+            }
+          ],
+          "hash": "4d1a0f4ec1c7e10453613587f1f39cee07adb5b2f09c91615e1c9d707d703997",
+          "path": "scripts/fetch-pins.mjs",
+          "sequences": []
+        },
         {
           "entry": "trackedFiles",
           "entryRule": 1,
@@ -211,7 +244,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 2,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -222,6 +255,14 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "13557f2460bea7ee564ab16bdb39fed6b08040a238ef6b1c23d735e9c2c5beed",
+          "importsFiles": [
+            "scripts/fetch-pins.mjs"
+          ],
+          "path": "tests/cross/run.test.mjs",
+          "testFramework": "node --test"
+        },
         {
           "hash": "43f10ea310ca052264589771717c057cb8e404167912e8854cd3422b9144c05a",
           "importNames": [
@@ -251,6 +292,14 @@
           "testFramework": "node --test"
         },
         {
+          "hash": "527edcfdf6ba8422b484cb08963d99da7942daf08bd8b41540c3f0ac8339ff8c",
+          "importsFiles": [
+            "scripts/fetch-pins.mjs"
+          ],
+          "path": "tests/unit/pins.test.mjs",
+          "testFramework": "node --test"
+        },
+        {
           "hash": "7c99f6fdde340e9d9bb303bf049d58c7617725e62ef5ad6fb2ff240c3435d9ca",
           "importsFiles": [
             "scripts/scan.mjs"
@@ -270,7 +319,14 @@
         "node --test"
       ],
       "testedBy": 0,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "tests/cross/run.test.mjs",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 1
     }
   ],
   "doors": [
@@ -316,15 +372,6 @@
             "npm"
           ],
           "step": "Dependency audit"
-        },
-        {
-          "dir": "",
-          "job": "ci",
-          "programs": [
-            "echo",
-            "node"
-          ],
-          "step": "Count pinned tools"
         },
         {
           "dir": "",
@@ -378,12 +425,7 @@
         }
       ],
       "landings": [],
-      "mentions": [
-        {
-          "job": "ci",
-          "path": "pins.json"
-        }
-      ],
+      "mentions": [],
       "name": "CI",
       "permissions": [
         "contents:read"
@@ -401,12 +443,12 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
         }
       ],
       "readers": [],
@@ -428,6 +470,11 @@
         },
         {
           "job": "ci",
+          "path": "scripts/fetch-pins.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "ci",
           "path": "scripts/scan.mjs",
           "runKind": "executes"
         },
@@ -440,9 +487,22 @@
           "via": "eslint eslint.config.mjs"
         },
         {
+          "directory": true,
+          "job": "ci",
+          "matched": true,
+          "path": "tests/cross/",
+          "runKind": "executes"
+        },
+        {
           "job": "ci",
           "matched": true,
           "path": "tests/unit/fuzz.property.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "tests/unit/pins.test.mjs",
           "runKind": "executes"
         },
         {
@@ -452,7 +512,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 6,
+      "runsCount": 9,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -467,7 +527,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 2,
+          "files": 3,
           "job": "ci",
           "runner": "node --test",
           "step": "Unit and property fuzz tests",
@@ -476,9 +536,13 @@
           ]
         },
         {
+          "files": 1,
           "job": "ci",
-          "runner": null,
-          "step": "Fetch and build pinned tools, then cross tests"
+          "runner": "node --test",
+          "step": "Fetch and build pinned tools, then cross tests",
+          "through": [
+            "npm run cross"
+          ]
         }
       ],
       "triggers": [
@@ -510,6 +574,9 @@
         {
           "event": "workflow_dispatch"
         }
+      ],
+      "untrackedLandings": [
+        ".pins/"
       ],
       "uses": [
         "actions/checkout",
@@ -599,15 +666,33 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
-    "tracked": 21
+    "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
+    "tracked": 24
   },
   "landings": [
     {
+      "readers": [],
+      "target": ".pins",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "scripts/fetch-pins.mjs",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
+          "by": "scripts/fetch-pins.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "tests/unit/pins.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "pins.json",
@@ -671,6 +756,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 2,
+  "testFiles": 4,
   "unassigned": []
 }
