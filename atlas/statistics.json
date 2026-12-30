@@ -121,8 +121,8 @@
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 40,
+        "commits": 2,
+        "lines": 42,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -131,8 +131,8 @@
         "path": "LICENSE"
       },
       {
-        "commits": 3,
-        "lines": 40,
+        "commits": 4,
+        "lines": 41,
         "path": "README.md"
       },
       {
@@ -141,8 +141,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 5,
-        "lines": 115,
+        "commits": 6,
+        "lines": 129,
         "path": "atlas/README.md"
       },
       {
@@ -151,18 +151,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 286,
+        "commits": 6,
+        "lines": 334,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 438,
+        "commits": 6,
+        "lines": 504,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 741,
+        "commits": 6,
+        "lines": 766,
         "path": "atlas/structure.json"
       },
       {
@@ -191,13 +191,18 @@
         "path": "eslint.config.mjs"
       },
       {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz.property.test.js}"
+      },
+      {
         "commits": 2,
         "lines": 1060,
         "path": "package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 3,
+        "lines": 26,
         "path": "package.json"
       },
       {
@@ -226,9 +231,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T15:12:12.757Z",
+  "generatedAt": "2026-12-30T08:31:14.238Z",
   "generatedFrom": {
-    "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50"
+    "commit": "e306865e3529cf906c929aa0339e04c435462ea9"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -240,7 +245,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 6.5,
+    "appliedChangesetLimit": 7.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -249,16 +254,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-08T10:10:24-05:00",
-    "inScopeFiles": 26,
+    "headDate": "2026-12-08T10:27:38-05:00",
+    "inScopeFiles": 29,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 4,
+    "qualifyingCommits": 6,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T15:10:24.000Z",
+    "since": "2026-06-11T15:27:38.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -1,3 +1,20 @@
 {
-  "tools": {}
+  "tools": {
+    "attestia": {
+      "repo": "mcp-tool-shop-org/attestia",
+      "sha": "a2e59945e3342c6a96b710d2f3c2a6b66cfee912"
+    },
+    "cognate": {
+      "repo": "mcp-tool-shop-org/cognate",
+      "sha": "c353cac0b5787e83cbc42f7bf14220269623a708"
+    },
+    "repomesh": {
+      "repo": "mcp-tool-shop-org/repomesh",
+      "sha": "53c9637ec55d679874a9db59d8c73fc871e553cb"
+    },
+    "interlock": {
+      "repo": "mcp-tool-shop-org/interlock",
+      "sha": "e359c5ebd1d5b7bbd7901f9781ef4f4ce81c594f"
+    }
+  }
 }

@@ -9,6 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "cross": "node --test --test-concurrency=1 \"tests/cross/*.test.mjs\"",
     "test": "node --test \"tests/unit/**/*.test.mjs\" \"tests/unit/**/*.test.js\"",
     "scan": "node scripts/scan.mjs",
     "lint": "eslint . --max-warnings 0"
