@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -113,5 +114,42 @@ test("long alphanumeric lines and repeated '@' runs scan cleanly in linear time 
   assert.deepEqual(
     scanText(`${j("rnd", "@", "mcptoolshop.com")} ${j("person", "@", "host", ".invalid")}`),
     [{ line: 1, cls: "email" }],
+  );
+});
+
+test("scanFiles catches secrets in NUL-prefixed UTF-8 and UTF-16LE/BE files", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scan-nul-"));
+  const secret = CAUGHT["hf-token"][0];
+  try {
+    const nulUtf8 = path.join(dir, "nul-utf8.txt");
+    fs.writeFileSync(nulUtf8, Buffer.concat([Buffer.from([0x00, 0x00]), Buffer.from(`tok=${secret}\n`, "utf8")]));
+    assert.ok(scanFiles([nulUtf8]).some((h) => h.cls === "hf-token"));
+
+    const utf16Bom = path.join(dir, "utf16le-bom.txt");
+    fs.writeFileSync(utf16Bom, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(`tok=${secret}\n`, "utf16le")]));
+    assert.ok(scanFiles([utf16Bom]).some((h) => h.cls === "hf-token"));
+
+    const utf16Raw = path.join(dir, "utf16le-nobom.txt");
+    fs.writeFileSync(utf16Raw, Buffer.from(`tok=${secret}\n`, "utf16le"));
+    assert.ok(scanFiles([utf16Raw]).some((h) => h.cls === "hf-token"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("scan CLI handles --help, rejects unknown options, and names failing files on read error", () => {
+  const scriptPath = fileURLToPath(new URL("../../scripts/scan.mjs", import.meta.url));
+  const helpOut = execFileSync(process.execPath, [scriptPath, "--help"], { encoding: "utf8" });
+  assert.match(helpOut, /Usage:/);
+
+  assert.throws(
+    () => execFileSync(process.execPath, [scriptPath, "--unknown-flag"], { stdio: "pipe" }),
+    (err) => err.status === 2 && /unknown option --unknown-flag/.test(err.stderr.toString("utf8")),
+  );
+
+  const missingPath = path.join(os.tmpdir(), `definitely-missing-${Date.now()}.txt`);
+  assert.throws(
+    () => execFileSync(process.execPath, [scriptPath, missingPath], { stdio: "pipe" }),
+    (err) => err.status === 2 && err.stderr.toString("utf8").includes(missingPath),
   );
 });

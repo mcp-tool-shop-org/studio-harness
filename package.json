@@ -12,7 +12,16 @@
     "cross": "node --test --test-concurrency=1 \"tests/cross/*.test.mjs\"",
     "test": "node --test \"tests/unit/**/*.test.mjs\" \"tests/unit/**/*.test.js\"",
     "scan": "node scripts/scan.mjs",
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "verify": "npm run lint && npm test && npm run scan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcp-tool-shop-org/studio-harness.git"
+  },
+  "homepage": "https://github.com/mcp-tool-shop-org/studio-harness#readme",
+  "bugs": {
+    "url": "https://github.com/mcp-tool-shop-org/studio-harness/issues"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
