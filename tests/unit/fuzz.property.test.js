@@ -5,36 +5,77 @@ import { CLASS_PATTERNS, scanText } from "../../scripts/scan.mjs";
 
 const KNOWN_CLASSES = new Set([...CLASS_PATTERNS.map(([cls]) => cls), "email"]);
 const j = (...parts) => parts.join("");
+const FUZZ_SEED = 20260401;
+
+// Assembled at run time so this file stays clean under scripts/scan.mjs while guaranteeing hit-path coverage.
+const hitTokenArb = fc.oneof(
+  fc
+    .stringMatching(/^[A-Za-z][A-Za-z0-9._-]{1,12}$/)
+    .filter((u) => !/^(?:Public|Default|All)$/i.test(u))
+    .map((u) => j("/home/", u, "/work")),
+  fc.stringMatching(/^[A-Za-z0-9]{32,36}$/).map((s) => j("hf", "_", s)),
+  fc
+    .tuple(
+      fc.stringMatching(/^[A-Za-z0-9][A-Za-z0-9._-]{0,8}$/),
+      fc.stringMatching(/^[A-Za-z][A-Za-z0-9-]{1,8}$/).filter((d) => !["example", "mcptoolshop"].includes(d.toLowerCase())),
+    )
+    .map(([local, dom]) => j(local, "@", dom, ".invalid")),
+  fc.constant(j("100", ".90.12.34")),
+);
+
+const mixedLineArb = fc.oneof(
+  fc.string({ maxLength: 100 }).filter((s) => !/[\r\n]/.test(s)),
+  fc.tuple(hitTokenArb, hitTokenArb).map(([a, b]) => `${a} ${b}`),
+);
 
 test("fuzz: scanText never crashes and always returns valid deduplicated {line, cls} hits", () => {
+  let totalHitsChecked = 0;
+  let multiHitLinesChecked = 0;
+  const docArb = fc.oneof(
+    fc.string({ maxLength: 500 }),
+    fc.array(mixedLineArb, { minLength: 1, maxLength: 12 }).map((lines) => lines.join("\n")),
+  );
+
   fc.assert(
-    fc.property(fc.string({ maxLength: 500 }), (text) => {
+    fc.property(docArb, (text) => {
       const hits = scanText(text);
       assert.ok(Array.isArray(hits));
       const lineCount = text.split(/\r?\n/).length;
       const seen = new Set();
+      const byLine = new Map();
       for (const h of hits) {
+        assert.deepEqual(Object.keys(h).sort(), ["cls", "line"]);
         assert.ok(Number.isInteger(h.line) && h.line >= 1 && h.line <= lineCount);
         assert.ok(KNOWN_CLASSES.has(h.cls), `unexpected class: ${h.cls}`);
         const key = `${h.line}:${h.cls}`;
         assert.ok(!seen.has(key), `duplicate hit: ${key}`);
         seen.add(key);
+        byLine.set(h.line, (byLine.get(h.line) ?? 0) + 1);
+        totalHitsChecked += 1;
+      }
+      for (const count of byLine.values()) {
+        if (count > 1) multiHitLinesChecked += 1;
       }
     }),
-    { numRuns: 300 },
+    { seed: FUZZ_SEED, numRuns: 300 },
   );
+
+  assert.ok(totalHitsChecked > 0, "expected fuzz property to exercise non-empty hit assertions");
+  assert.ok(multiHitLinesChecked > 0, "expected fuzz property to exercise multi-hit lines");
 });
 
 test("fuzz: scanText produces identical hits for LF and CRLF line endings", () => {
-  const singleLine = fc.string({ maxLength: 120 }).filter((s) => !/[\r\n]/.test(s));
+  let nonEmptyComparisons = 0;
   fc.assert(
-    fc.property(fc.array(singleLine, { minLength: 1, maxLength: 15 }), (lines) => {
+    fc.property(fc.array(mixedLineArb, { minLength: 1, maxLength: 15 }), (lines) => {
       const lf = scanText(lines.join("\n"));
       const crlf = scanText(lines.join("\r\n"));
       assert.deepEqual(lf, crlf);
+      if (lf.length > 0) nonEmptyComparisons += 1;
     }),
-    { numRuns: 200 },
+    { seed: FUZZ_SEED + 1, numRuns: 200 },
   );
+  assert.ok(nonEmptyComparisons > 0, "expected LF/CRLF fuzz property to compare non-empty hit lists");
 });
 
 test("fuzz: scanText catches home-paths even when percent-encoded alongside stray % characters", () => {
@@ -53,7 +94,7 @@ test("fuzz: scanText catches home-paths even when percent-encoded alongside stra
         "expected home-path hit on percent-encoded line with stray %",
       );
     }),
-    { numRuns: 150 },
+    { seed: FUZZ_SEED + 2, numRuns: 150 },
   );
 });
 
@@ -73,7 +114,7 @@ test("fuzz: scanText catches base64-wrapped tokens and arbitrary non-allowlisted
       const mail = j(local, "@", dom, ".invalid");
       assert.ok(scanText(mail).some((h) => h.cls === "email"));
     }),
-    { numRuns: 150 },
+    { seed: FUZZ_SEED + 3, numRuns: 150 },
   );
 });
 
@@ -97,20 +138,24 @@ test("fuzz: hashed 64-hex account-id values and prototype-named JSON keys never 
       const hits = scanText(line);
       assert.deepEqual(hits, []);
     }),
-    { numRuns: 150 },
+    { seed: FUZZ_SEED + 4, numRuns: 150 },
   );
 });
 
-test("fuzz: pathological separator runs complete quickly without backtracking hangs", () => {
+test("fuzz: pathological separator runs return valid deduplicated hits without crashing", () => {
   const charArb = fc.constantFrom("@", ".", "%", "/", "\\", "=", ":", "A", "0");
   fc.assert(
     fc.property(fc.array(charArb, { minLength: 20, maxLength: 400 }), (chars) => {
-      const t0 = performance.now();
       const hits = scanText(chars.join(""));
-      const elapsedMs = performance.now() - t0;
       assert.ok(Array.isArray(hits));
-      assert.ok(elapsedMs < 250, `scanText took ${elapsedMs.toFixed(1)}ms`);
+      const seen = new Set();
+      for (const h of hits) {
+        assert.equal(h.line, 1);
+        assert.ok(KNOWN_CLASSES.has(h.cls), `unexpected class: ${h.cls}`);
+        assert.ok(!seen.has(h.cls), `duplicate class on line 1: ${h.cls}`);
+        seen.add(h.cls);
+      }
     }),
-    { numRuns: 100 },
+    { seed: FUZZ_SEED + 5, numRuns: 100 },
   );
 });

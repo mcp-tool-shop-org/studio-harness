@@ -63,9 +63,29 @@ export const CLASS_PATTERNS = [
 ];
 
 // The domain label after '@' must start with a letter, so package specifiers (pkg@1.2.3-beta.rc) never match.
-const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9.-]*\.[A-Za-z]{2,}/g;
+// Scan from each '@' outward rather than using an unanchored /[A-Za-z0-9._%+-]+@/ regex, which backtracks
+// quadratically on long alphanumeric lines without '@'.
+const EMAIL_LOCAL_CHAR = /[A-Za-z0-9._%+-]/;
+const EMAIL_DOMAIN_RE = /[A-Za-z][A-Za-z0-9.-]*\.[A-Za-z]{2,}/y;
 const B64_RUN_RE = /[A-Za-z0-9+/]{40,}={0,2}/g;
 const PRINTABLE_RE = /^[\t\n\r\x20-\x7e]+$/;
+
+function hasDisallowedEmail(text) {
+  let pos = 0;
+  while ((pos = text.indexOf("@", pos)) !== -1) {
+    let start = pos;
+    while (start > 0 && EMAIL_LOCAL_CHAR.test(text[start - 1])) start -= 1;
+    if (start < pos) {
+      EMAIL_DOMAIN_RE.lastIndex = pos + 1;
+      const m = EMAIL_DOMAIN_RE.exec(text);
+      if (m && !emailAllowed(text.slice(start, pos + 1 + m[0].length))) {
+        return true;
+      }
+    }
+    pos += 1;
+  }
+  return false;
+}
 
 function decodePercentView(ln) {
   return ln.replace(/(?:%[0-9A-Fa-f]{2})+/g, (seq) => {
@@ -98,7 +118,7 @@ export function scanText(text) {
     const found = new Set();
     for (const v of views(ln)) {
       for (const [cls, re] of CLASS_PATTERNS) if (re.test(v)) found.add(cls);
-      for (const m of v.matchAll(EMAIL_RE)) if (!emailAllowed(m[0])) found.add("email");
+      if (!found.has("email") && hasDisallowedEmail(v)) found.add("email");
     }
     for (const cls of found) hits.push({ line: i + 1, cls });
   });

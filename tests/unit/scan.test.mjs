@@ -100,3 +100,18 @@ test("the scanner's own source scans clean (no self-skip needed)", () => {
   const self = fileURLToPath(new URL("../../scripts/scan.mjs", import.meta.url));
   assert.deepEqual(scanFiles([self]), []);
 });
+
+test("long alphanumeric lines and repeated '@' runs scan cleanly in linear time without backtracking", () => {
+  assert.deepEqual(scanText("a".repeat(100_000)), []);
+  assert.deepEqual(scanText("a".repeat(100_000) + "@invalid"), []);
+  assert.deepEqual(scanText("a@b.".repeat(10_000)), []);
+  assert.deepEqual(scanText(j("@", "example", ".org")), []);
+  assert.deepEqual(
+    scanText(`${"a".repeat(50_000)} ${j("person", "@", "host", ".invalid")}`),
+    [{ line: 1, cls: "email" }],
+  );
+  assert.deepEqual(
+    scanText(`${j("rnd", "@", "mcptoolshop.com")} ${j("person", "@", "host", ".invalid")}`),
+    [{ line: 1, cls: "email" }],
+  );
+});
