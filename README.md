@@ -26,12 +26,13 @@ pins each one to an exact commit and tests them together.
 
 ## Develop
 
-```
+```sh
 npm ci
-npm test
-npm run scan
+npm run verify   # runs npm run lint, npm test, and npm run scan
+npm audit
 node scripts/fetch-pins.mjs
 npm run cross
+npx --yes @dogfood-lab/atlas@1.28.0 check
 ```
 
 Use Node 22+, pnpm 10 and uv with Python 3.13. The fetch step builds only the required

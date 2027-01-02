@@ -1,6 +1,6 @@
 # studio-harness: how it works
 
-Mapped at 2027-01-02 from commit c748b5e by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit ac94ffb by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,9 +8,10 @@ Integration harness for Attestia, Cognate, RepoMesh and interlock, tested togeth
 
 5 parts, mostly JavaScript (7 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.
 
-## What changed since 2026-12-30 (e306865)
+## What changed since 2027-01-02 (c748b5e)
 
-Nothing structural changed since 2026-12-30; 4 files changed content.
+- scripts/scan.mjs now starts at `scanFiles`; it started at `trackedFiles`.
+- 10 files changed content, across 5 parts.
 
 ## What comes in
 

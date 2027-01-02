@@ -117,27 +117,77 @@ test("long alphanumeric lines and repeated '@' runs scan cleanly in linear time 
   );
 });
 
-test("scanFiles catches secrets in NUL-prefixed UTF-8 and UTF-16LE/BE files", () => {
+const toUtf16Be = (s) => {
+  const le = Buffer.from(s, "utf16le");
+  const be = Buffer.allocUnsafe(le.length);
+  for (let i = 0; i < le.length; i += 2) {
+    be[i] = le[i + 1];
+    be[i + 1] = le[i];
+  }
+  return be;
+};
+
+test("scanFiles catches secrets in NUL-prefixed UTF-8, BOM-prefixed UTF-8, UTF-16LE/BE, and post-4KB UTF-16 files", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scan-nul-"));
   const secret = CAUGHT["hf-token"][0];
+  const sampleAddr = CAUGHT.email[0];
   try {
     const nulUtf8 = path.join(dir, "nul-utf8.txt");
     fs.writeFileSync(nulUtf8, Buffer.concat([Buffer.from([0x00, 0x00]), Buffer.from(`tok=${secret}\n`, "utf8")]));
     assert.ok(scanFiles([nulUtf8]).some((h) => h.cls === "hf-token"));
 
-    const utf16Bom = path.join(dir, "utf16le-bom.txt");
-    fs.writeFileSync(utf16Bom, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(`tok=${secret}\n`, "utf16le")]));
-    assert.ok(scanFiles([utf16Bom]).some((h) => h.cls === "hf-token"));
+    const utf16LeBom = path.join(dir, "utf16le-bom.txt");
+    fs.writeFileSync(utf16LeBom, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(`tok=${secret}\n`, "utf16le")]));
+    assert.ok(scanFiles([utf16LeBom]).some((h) => h.cls === "hf-token"));
 
-    const utf16Raw = path.join(dir, "utf16le-nobom.txt");
-    fs.writeFileSync(utf16Raw, Buffer.from(`tok=${secret}\n`, "utf16le"));
-    assert.ok(scanFiles([utf16Raw]).some((h) => h.cls === "hf-token"));
+    const utf16LeRaw = path.join(dir, "utf16le-nobom.txt");
+    fs.writeFileSync(utf16LeRaw, Buffer.from(`tok=${secret}\n`, "utf16le"));
+    assert.ok(scanFiles([utf16LeRaw]).some((h) => h.cls === "hf-token"));
+
+    const utf16BeBom = path.join(dir, "utf16be-bom.txt");
+    fs.writeFileSync(utf16BeBom, Buffer.concat([Buffer.from([0xfe, 0xff]), toUtf16Be(`tok=${secret}\n${sampleAddr}\n`)]));
+    const beBomHits = scanFiles([utf16BeBom]);
+    assert.ok(beBomHits.some((h) => h.cls === "hf-token"));
+    assert.ok(beBomHits.some((h) => h.cls === "email"));
+
+    const utf16BeRaw = path.join(dir, "utf16be-nobom.txt");
+    fs.writeFileSync(utf16BeRaw, toUtf16Be(`tok=${secret}\n`));
+    assert.ok(scanFiles([utf16BeRaw]).some((h) => h.cls === "hf-token"));
+
+    const bomLeUtf8 = path.join(dir, "bom-le-utf8.txt");
+    fs.writeFileSync(bomLeUtf8, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(`tok=${secret}\n${sampleAddr}\n`, "utf8")]));
+    const bomLeUtf8Hits = scanFiles([bomLeUtf8]);
+    assert.ok(bomLeUtf8Hits.some((h) => h.cls === "hf-token"));
+    assert.ok(bomLeUtf8Hits.some((h) => h.cls === "email"));
+
+    const bomBeUtf8 = path.join(dir, "bom-be-utf8.txt");
+    fs.writeFileSync(bomBeUtf8, Buffer.concat([Buffer.from([0xfe, 0xff]), Buffer.from(`tok=${secret}\n${sampleAddr}\n`, "utf8")]));
+    const bomBeUtf8Hits = scanFiles([bomBeUtf8]);
+    assert.ok(bomBeUtf8Hits.some((h) => h.cls === "hf-token"));
+    assert.ok(bomBeUtf8Hits.some((h) => h.cls === "email"));
+
+    // UTF-16LE/BE secrets appended after >4 KB of ASCII text (both even and odd prefix lengths).
+    const evenPad = Buffer.from("a".repeat(5000), "utf8");
+    const oddPad = Buffer.from("a".repeat(5001), "utf8");
+    const post4kCases = [
+      ["post4k-le-even.txt", Buffer.concat([evenPad, Buffer.from(` ${secret} ${sampleAddr}`, "utf16le")])],
+      ["post4k-le-odd.txt", Buffer.concat([oddPad, Buffer.from(` ${secret} ${sampleAddr}`, "utf16le")])],
+      ["post4k-be-even.txt", Buffer.concat([evenPad, toUtf16Be(` ${secret} ${sampleAddr}`)])],
+      ["post4k-be-odd.txt", Buffer.concat([oddPad, toUtf16Be(` ${secret} ${sampleAddr}`)])],
+    ];
+    for (const [name, content] of post4kCases) {
+      const f = path.join(dir, name);
+      fs.writeFileSync(f, content);
+      const hits = scanFiles([f]);
+      assert.ok(hits.some((h) => h.cls === "hf-token"), `${name} missed hf-token`);
+      assert.ok(hits.some((h) => h.cls === "email"), `${name} missed email`);
+    }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
-test("scan CLI handles --help, rejects unknown options, and names failing files on read error", () => {
+test("scan CLI handles --help, -- terminator, hit exits, unknown options, and read errors", () => {
   const scriptPath = fileURLToPath(new URL("../../scripts/scan.mjs", import.meta.url));
   const helpOut = execFileSync(process.execPath, [scriptPath, "--help"], { encoding: "utf8" });
   assert.match(helpOut, /Usage:/);
@@ -152,4 +202,32 @@ test("scan CLI handles --help, rejects unknown options, and names failing files 
     () => execFileSync(process.execPath, [scriptPath, missingPath], { stdio: "pipe" }),
     (err) => err.status === 2 && err.stderr.toString("utf8").includes(missingPath),
   );
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scan-cli-"));
+  const secret = CAUGHT["hf-token"][0];
+  try {
+    fs.writeFileSync(path.join(dir, "-clean.txt"), "hello world\n");
+    fs.writeFileSync(path.join(dir, "-hit.txt"), `tok=${secret}\n`);
+
+    const cleanOut = execFileSync(process.execPath, [scriptPath, "--", "-clean.txt"], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+    assert.match(cleanOut, /RESULT CLEAN \(1 files\)/);
+
+    assert.throws(
+      () => execFileSync(process.execPath, [scriptPath, "--", "-hit.txt"], { cwd: dir, stdio: "pipe" }),
+      (err) => {
+        const stdout = err.stdout.toString("utf8");
+        return (
+          err.status === 1 &&
+          /-hit\.txt:1:hf-token/.test(stdout) &&
+          /RESULT HIT 1/.test(stdout) &&
+          !stdout.includes(secret)
+        );
+      },
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

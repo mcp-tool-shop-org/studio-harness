@@ -67,7 +67,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -83,7 +83,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -96,13 +96,13 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 2,
+        "lines": 17,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 6,
-        "lines": 110,
+        "commits": 7,
+        "lines": 117,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -141,8 +141,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 7,
-        "lines": 157,
+        "commits": 8,
+        "lines": 166,
         "path": "atlas/README.md"
       },
       {
@@ -151,18 +151,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 403,
+        "commits": 8,
+        "lines": 448,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 551,
+        "commits": 8,
+        "lines": 610,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 921,
+        "commits": 8,
+        "lines": 937,
         "path": "atlas/structure.json"
       },
       {
@@ -201,8 +201,8 @@
         "path": "package-lock.json"
       },
       {
-        "commits": 4,
-        "lines": 27,
+        "commits": 5,
+        "lines": 38,
         "path": "package.json"
       },
       {
@@ -216,14 +216,19 @@
         "path": "scripts/fetch-pins.mjs"
       },
       {
-        "commits": 3,
-        "lines": 186,
+        "commits": 5,
+        "lines": 308,
         "path": "scripts/scan.mjs"
       },
       {
         "commits": 1,
         "lines": 69,
         "path": "tests/cross/run.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "tests/unit/fuzz.property.test.js"
       },
       {
         "commits": 1,
@@ -236,8 +241,8 @@
         "path": "tests/unit/pins.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 144,
+        "commits": 4,
+        "lines": 197,
         "path": "tests/unit/scan.test.mjs"
       }
     ]
@@ -246,9 +251,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T05:25:38.842Z",
+  "generatedAt": "2027-01-02T13:09:47.577Z",
   "generatedFrom": {
-    "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab"
+    "commit": "ac94ffbfa1985bd871324a832c1902b8cdbb79d4"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -269,16 +274,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-30T03:32:34-05:00",
+    "headDate": "2027-01-02T03:38:49-05:00",
     "inScopeFiles": 29,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 6,
+    "qualifyingCommits": 7,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-03T08:32:34.000Z",
+    "since": "2026-07-06T08:38:49.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

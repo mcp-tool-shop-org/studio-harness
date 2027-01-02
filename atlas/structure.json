@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "86a1b788546a428255bb00aec10a93ce5dcaf339654f9f11e752ea779c7a919c",
+          "hash": "09ffd652a768528914ca28477098c0789c51fbd8627f1c3ad933b01d6fa90b81",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -40,15 +40,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "49362a1d841cb51289ca4b9718df02b99dc827b97c2a168e4be818f0b5f59899",
+          "hash": "b742dd0f9dd25b6cdf356cff9b5cd7a57a0607a3d20b4fa78681d0a500496d54",
           "path": "docs/INTEGRATION-REPO-PLAN.md"
         },
         {
-          "hash": "29912abaadab8499af33343da9eead94337845e9b24ce0c449e85b0d1716689d",
+          "hash": "c534d83f662a204cfb47164287a0bbd9cb6741ff33a05a64bba81a8e394553d4",
           "path": "docs/PLAN.md"
         },
         {
-          "hash": "a8fbad6f4d0fd148c388dbe49f8f9e424b2d814672ba137797b5b77ad4580080",
+          "hash": "698750ccfecc5445450fa9819b0b1ea1bcec57df3f49392b49d8de88d747a9b8",
           "path": "docs/STUDIO-CONTEXT.md"
         },
         {
@@ -83,11 +83,11 @@
           "path": ".gitignore"
         },
         {
-          "hash": "bac2a08c5d420ee679892414667c410f2ec835775d568ad319c2e0d17c9abafa",
+          "hash": "184c797801b5c68d984e02932b78c379a01571c2bbc2c5263fb741591ae88b56",
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "f60ad993053355a7d5b1720c889b2f1925e82bacb963acce2be30ddc3635e1ca",
+          "hash": "073899a8926080d4afd8665f499d0d38b2bef81791e81dd5ac7f2c43b9b03e89",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -95,7 +95,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "59617b263ad3361fdb37dd917e8bd5b6451e80f009b5661933b17c895b714c00",
+          "hash": "d631fc29d5e7381ce3b9df811e2575fb3f0684f5f4989590474867c711f87e0a",
           "path": "README.md"
         },
         {
@@ -147,7 +147,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "c193d877d4a36010abdd923616ce80f911d98ab3d1d420cefae58d32861f4eb7",
+          "hash": "3a23e5735a293063c70698406566b243d06a37abd8b76e47b54c2a802abdf706",
           "path": "package.json"
         },
         {
@@ -208,7 +208,7 @@
           "sequences": []
         },
         {
-          "entry": "trackedFiles",
+          "entry": "scanFiles",
           "entryRule": 1,
           "exports": [
             "scanFiles",
@@ -221,17 +221,81 @@
               "line": 94
             },
             {
+              "in": "scanFiles",
               "kind": "catch",
-              "line": 146
+              "line": 192
+            },
+            {
+              "in": "scanFiles",
+              "kind": "throw",
+              "line": 196
             },
             {
               "kind": "catch",
-              "line": 153
+              "line": 244
+            },
+            {
+              "kind": "catch",
+              "line": 251
             }
           ],
-          "hash": "cb1b12c0b94cab11288c5af2fc04eecf704cd1babd2d9361d14c35b2b35118b0",
+          "hash": "3302179a4328693a8820b65cc73139c25280cca071dfcccb08df2ceacaebbbcc",
           "path": "scripts/scan.mjs",
-          "sequences": []
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe",
+                  "line": 149,
+                  "name": "subarray",
+                  "target": null
+                },
+                {
+                  "branch": "buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff",
+                  "line": 153,
+                  "name": "subarray",
+                  "target": null
+                },
+                {
+                  "line": 172,
+                  "name": "subarray",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "decodeBufferViews"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe",
+                  "line": 149,
+                  "name": "subarray",
+                  "target": null,
+                  "via": "decodeBufferViews"
+                },
+                {
+                  "branch": "buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff",
+                  "line": 153,
+                  "name": "subarray",
+                  "target": null,
+                  "via": "decodeBufferViews"
+                },
+                {
+                  "line": 172,
+                  "name": "subarray",
+                  "target": null,
+                  "via": "decodeBufferViews"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "scanFiles"
+            }
+          ]
         }
       ],
       "globs": [
@@ -300,11 +364,14 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "b59e4c5eefd7c62233f19f91b85d302e0546b38afa8231f7b5e3ddfb8530e692",
+          "hash": "d01696aee37ab06ec4badb3e6d4c34077bf6e59bf076374c5c5e73713361f296",
           "importsFiles": [
             "scripts/scan.mjs"
           ],
           "path": "tests/unit/scan.test.mjs",
+          "spawns": [
+            "scripts/scan.mjs"
+          ],
           "testFramework": "node --test"
         }
       ],
@@ -666,7 +733,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab",
+    "commit": "ac94ffbfa1985bd871324a832c1902b8cdbb79d4",
     "tracked": 24
   },
   "landings": [

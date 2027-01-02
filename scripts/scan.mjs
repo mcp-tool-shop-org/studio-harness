@@ -111,7 +111,12 @@ function views(ln) {
   return out;
 }
 
-/** Returns [{ line, cls }] for one text, one hit per line and class. Never returns the matched value. */
+/**
+ * Scan text line by line with class patterns and disallowed-email checks.
+ * Never returns the matched value.
+ * @param {string} text
+ * @returns {Array<{ line: number, cls: string }>}
+ */
 export function scanText(text) {
   const hits = [];
   text.split(/\r?\n/).forEach((ln, i) => {
@@ -141,29 +146,34 @@ function decodeUtf16Be(buf) {
 
 function decodeBufferViews(buf) {
   if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
-    return [buf.subarray(2).toString("utf16le")];
+    const body = buf.subarray(2);
+    return [body.toString("utf16le").replace(/\0/g, " "), body.toString("utf8").replace(/\0/g, " ")];
   }
   if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
-    return [decodeUtf16Be(buf.subarray(2))];
+    const body = buf.subarray(2);
+    return [decodeUtf16Be(body).replace(/\0/g, " "), body.toString("utf8").replace(/\0/g, " ")];
   }
   if (!buf.includes(0)) {
     return [buf.toString("utf8")];
   }
   // NUL bytes present without a BOM: scan both a NUL-stripped UTF-8 view (catches NUL-prefixed UTF-8 bypasses)
-  // and UTF-16LE/BE views when alternating-NUL bytes indicate UTF-16 text.
+  // and UTF-16LE/BE views (at both even and odd alignments) whenever NUL bytes appear anywhere in the buffer.
   const viewsOut = [buf.toString("utf8").replace(/\0/g, " ")];
-  const samplePairs = Math.min(Math.floor(buf.length / 2), 2048);
-  let evenNuls = 0;
-  let oddNuls = 0;
-  for (let i = 0; i < samplePairs * 2; i += 2) {
-    if (buf[i] === 0) evenNuls += 1;
-    if (buf[i + 1] === 0) oddNuls += 1;
+  let hasEvenNul = false;
+  let hasOddNul = false;
+  for (let i = 0; i < buf.length && !(hasEvenNul && hasOddNul); i += 1) {
+    if (buf[i] === 0) {
+      if (i % 2 === 0) hasEvenNul = true;
+      else hasOddNul = true;
+    }
   }
-  if (samplePairs > 0 && oddNuls >= samplePairs * 0.25) {
+  if (hasOddNul) {
     viewsOut.push(buf.toString("utf16le").replace(/\0/g, " "));
+    if (buf.length > 1) viewsOut.push(decodeUtf16Be(buf.subarray(1)).replace(/\0/g, " "));
   }
-  if (samplePairs > 0 && evenNuls >= samplePairs * 0.25) {
+  if (hasEvenNul) {
     viewsOut.push(decodeUtf16Be(buf).replace(/\0/g, " "));
+    if (buf.length > 1) viewsOut.push(buf.subarray(1).toString("utf16le").replace(/\0/g, " "));
   }
   return viewsOut;
 }

@@ -15,6 +15,7 @@ npm ci
 Run the full verification suite before opening a pull request:
 
 ```sh
+npm run verify # Run lint, unit/fuzz tests, and class-pattern scan together
 npm run scan   # Class-pattern secret and path scanner across all tracked files
 npm run lint   # ESLint zero-warning check (eslint . --max-warnings 0)
 npm test       # Unit tests and fast-check property-based fuzz tests
