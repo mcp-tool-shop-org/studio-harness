@@ -129,20 +129,108 @@ function trackedFiles() {
   return execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
 }
 
+function decodeUtf16Be(buf) {
+  const evenLen = buf.length - (buf.length % 2);
+  const swapped = Buffer.allocUnsafe(evenLen);
+  for (let i = 0; i < evenLen; i += 2) {
+    swapped[i] = buf[i + 1];
+    swapped[i + 1] = buf[i];
+  }
+  return swapped.toString("utf16le");
+}
+
+function decodeBufferViews(buf) {
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
+    return [buf.subarray(2).toString("utf16le")];
+  }
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    return [decodeUtf16Be(buf.subarray(2))];
+  }
+  if (!buf.includes(0)) {
+    return [buf.toString("utf8")];
+  }
+  // NUL bytes present without a BOM: scan both a NUL-stripped UTF-8 view (catches NUL-prefixed UTF-8 bypasses)
+  // and UTF-16LE/BE views when alternating-NUL bytes indicate UTF-16 text.
+  const viewsOut = [buf.toString("utf8").replace(/\0/g, " ")];
+  const samplePairs = Math.min(Math.floor(buf.length / 2), 2048);
+  let evenNuls = 0;
+  let oddNuls = 0;
+  for (let i = 0; i < samplePairs * 2; i += 2) {
+    if (buf[i] === 0) evenNuls += 1;
+    if (buf[i + 1] === 0) oddNuls += 1;
+  }
+  if (samplePairs > 0 && oddNuls >= samplePairs * 0.25) {
+    viewsOut.push(buf.toString("utf16le").replace(/\0/g, " "));
+  }
+  if (samplePairs > 0 && evenNuls >= samplePairs * 0.25) {
+    viewsOut.push(decodeUtf16Be(buf).replace(/\0/g, " "));
+  }
+  return viewsOut;
+}
+
+/**
+ * Scan the given files with class patterns (including NUL-containing UTF-8 and UTF-16 files).
+ * @param {string[]} files
+ * @returns {Array<{ file: string, line: number, cls: string }>}
+ */
 export function scanFiles(files) {
   const out = [];
   for (const f of files) {
-    const buf = fs.readFileSync(f);
-    if (buf.includes(0)) continue; // binary
-    for (const h of scanText(buf.toString("utf8"))) out.push({ file: f, ...h });
+    let buf;
+    try {
+      buf = fs.readFileSync(f);
+    } catch (e) {
+      const err = new Error(`cannot read ${f} (${e.code || e.message})`);
+      err.code = e.code;
+      err.filePath = f;
+      throw err;
+    }
+    const seen = new Set();
+    for (const text of decodeBufferViews(buf)) {
+      for (const h of scanText(text)) {
+        const key = `${h.line}:${h.cls}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push({ file: f, ...h });
+        }
+      }
+    }
   }
   return out;
 }
 
+function parseCliArgs(argv) {
+  const files = [];
+  let endOfOpts = false;
+  for (const arg of argv) {
+    if (!endOfOpts && arg === "--") {
+      endOfOpts = true;
+      continue;
+    }
+    if (!endOfOpts && (arg === "-h" || arg === "--help")) {
+      return { help: true, files: [] };
+    }
+    if (!endOfOpts && arg.startsWith("-") && arg !== "-") {
+      return { error: `unknown option ${arg}` };
+    }
+    files.push(arg);
+  }
+  return { help: false, files };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const parsed = parseCliArgs(process.argv.slice(2));
+  if (parsed.help) {
+    console.log("Usage: node scripts/scan.mjs [--] [file ...]  (default: tracked git files)");
+    process.exit(0);
+  }
+  if (parsed.error) {
+    console.error(`scan: ${parsed.error}; run with --help for usage`);
+    process.exit(2);
+  }
   let files;
   try {
-    files = process.argv.length > 2 ? process.argv.slice(2) : trackedFiles();
+    files = parsed.files.length > 0 ? parsed.files : trackedFiles();
   } catch (e) {
     console.error(`scan: cannot list files (${e.code || e.message}); pass files as arguments`);
     process.exit(2);
@@ -151,7 +239,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     hits = scanFiles(files);
   } catch (e) {
-    console.error(`scan: cannot read a file (${e.code || e.message})`);
+    console.error(`scan: ${e.message}`);
     process.exit(2);
   }
   for (const h of hits) console.log(`${h.file}:${h.line}:${h.cls}`);
