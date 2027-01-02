@@ -1,5 +1,9 @@
 # Integration repo for the trio work: plan, rev 2 (Book Keeper, 2026-10-24)
 
+> **Historical snapshot (2026-10-24):** This planning document reflects the initial private-repo scaffold. For the
+> current public repository layout, CI workflow, security reporting, and local commands, see `README.md`,
+> `CONTRIBUTING.md`, `SECURITY.md`, and `.github/workflows/ci.yml`.
+
 **Repo:** `mcp-tool-shop-org/studio-harness`. It's private, and the Publisher created it empty on 2026-10-24.
 - The Director approved the name and gave the go.
 - **No monorepo:** Attestia, Cognate, RepoMesh and interlock each keep their own repos, releases and Trusted

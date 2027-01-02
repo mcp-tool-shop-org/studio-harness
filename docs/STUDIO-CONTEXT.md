@@ -1,5 +1,8 @@
 # Studio context for Argon on the trio work (Book Keeper, 2026-10-24)
 
+> **Historical snapshot (2026-10-24):** Internal onboarding notes from the initial Phase 0 dry run. Current
+> contributor and CI scanner instructions live in `README.md`, `CONTRIBUTING.md`, and `SECURITY.md`.
+
 Things only we know, which a brief has to carry because Argon can't see them. Read this with every trio card.
 
 ## Identity: what must never appear in the clear in a record

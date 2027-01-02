@@ -1,5 +1,8 @@
 # The trio (Attestia, Cognate, RepoMesh), plus interlock: research runs as provable records (Book Keeper, 2026-10-24)
 
+> **Historical snapshot (2026-10-24):** Initial Phase 0–2 research plan. See `README.md` and `pins.json` for the
+> current harness state.
+
 **The Director's direction (2026-10-24):**
 - Build on the three repos properly, side by side. This is green-field research, and our own research runs are the
   first real workload.

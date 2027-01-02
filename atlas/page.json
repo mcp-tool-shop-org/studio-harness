@@ -20,31 +20,38 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 4,
+      "changed": 10,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "sequence",
+        "sentence": "scripts/scan.mjs now starts at `scanFiles`; it started at `trackedFiles`.",
+        "subjects": [
+          "scripts/scan.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-30; 4 files changed content.",
+        "sentence": "10 files changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
-      "generatedAt": "2026-12-30T08:31:14.238Z"
+      "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab",
+      "generatedAt": "2027-01-02T05:25:38.842Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab",
+  "commit": "ac94ffbfa1985bd871324a832c1902b8cdbb79d4",
   "defaultBranch": "main",
   "derived": "5 parts, mostly JavaScript (7 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
@@ -130,7 +137,7 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T05:25:38.842Z",
+  "generatedAt": "2027-01-02T13:09:47.577Z",
   "limits": [
     "1 import could not be resolved: `tests/cross/run.test.mjs` imports a path built at run time.",
     "4 reads use paths built at run time and are not named here.",

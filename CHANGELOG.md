@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Docs: README and SECURITY.md checked against the code. Security reports go by email (private vulnerability
-  reporting isn't offered on a private repo); the scanner's list of classes now names XRPL seeds and tailnet hosts;
-  the stale "once PR 1 lands" is gone.
+- Docs: README, CONTRIBUTING.md, and SECURITY.md aligned with public-repo security reporting (GitHub Security
+  Advisories preferred, `rnd@mcptoolshop.com` fallback) and the local CI verification suite (`npm run verify`,
+  `npm audit`, pinned cross tests, and Atlas check); the scanner's list of classes names XRPL seeds and tailnet hosts.
 - scan.mjs, after Argon's review (card ck): admin-share and any-case drive homes; WSL, Cygwin and UNC machine
   paths; account ids in YAML, Python, JS and env forms; GitHub, OpenAI, Slack and AWS tokens; Ed25519 XRPL seeds;
   tailnet hosts; percent- and base64-decoded views of each line; exact sender addresses allowed (never a whole real domain); package specifiers no
