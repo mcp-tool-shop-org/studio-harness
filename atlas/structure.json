@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f7b8cdb4f2ffde45f2e0e9ddff14718a460d631de0a53cd1a7129b6d71a1f0c2",
+          "hash": "47e849b9b492203219bc4efd2faea54c3a8d1134af4cce082699c005cd6efeff",
           "path": ".github/dependabot.yml"
         },
         {
@@ -218,18 +218,18 @@
             {
               "in": "decodePercentView",
               "kind": "catch",
-              "line": 74
+              "line": 94
             },
             {
               "kind": "catch",
-              "line": 126
+              "line": 146
             },
             {
               "kind": "catch",
-              "line": 133
+              "line": 153
             }
           ],
-          "hash": "d3d56528577a460fec892d4eda7beeecbfea8c65d3d34d8a520a6718b5a41b5a",
+          "hash": "cb1b12c0b94cab11288c5af2fc04eecf704cd1babd2d9361d14c35b2b35118b0",
           "path": "scripts/scan.mjs",
           "sequences": []
         }
@@ -264,7 +264,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "43f10ea310ca052264589771717c057cb8e404167912e8854cd3422b9144c05a",
+          "hash": "fc568b070a3159619bf3d8824f6273fac5b5923d0bf3d91b8ad2e90e9cc1bf35",
           "importNames": [
             {
               "form": "import",
@@ -300,7 +300,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "7c99f6fdde340e9d9bb303bf049d58c7617725e62ef5ad6fb2ff240c3435d9ca",
+          "hash": "b59e4c5eefd7c62233f19f91b85d302e0546b38afa8231f7b5e3ddfb8530e692",
           "importsFiles": [
             "scripts/scan.mjs"
           ],
@@ -666,7 +666,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
+    "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab",
     "tracked": 24
   },
   "landings": [

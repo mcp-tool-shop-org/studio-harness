@@ -18,60 +18,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 0,
       "assigned": 0,
-      "changed": 5,
+      "changed": 4,
       "moved": 0,
-      "parts": 4,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs scripts/fetch-pins.mjs, tests/cross/ and tests/unit/pins.test.mjs.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "scripts/fetch-pins.mjs",
-          "tests/cross/",
-          "tests/unit/pins.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".pins is now written by scripts/fetch-pins.mjs.",
-        "subjects": [
-          ".pins",
-          "scripts/fetch-pins.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "pins.json is now also read by scripts/fetch-pins.mjs and tests/unit/pins.test.mjs.",
-        "subjects": [
-          "pins.json",
-          "scripts/fetch-pins.mjs",
-          "tests/unit/pins.test.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "3 files added and 5 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-30; 4 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
-      "generatedAt": "2026-12-08T15:12:12.757Z"
+      "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
+      "generatedAt": "2026-12-30T08:31:14.238Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
+  "commit": "c748b5ed15a54b8e4858d2e262f1c7953363edab",
   "defaultBranch": "main",
   "derived": "5 parts, mostly JavaScript (7 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
@@ -157,7 +130,7 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-30T08:31:14.238Z",
+  "generatedAt": "2027-01-02T05:25:38.842Z",
   "limits": [
     "1 import could not be resolved: `tests/cross/run.test.mjs` imports a path built at run time.",
     "4 reads use paths built at run time and are not named here.",

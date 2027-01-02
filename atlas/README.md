@@ -1,6 +1,6 @@
 # studio-harness: how it works
 
-Mapped at 2026-12-30 from commit e306865 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit c748b5e by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,12 +8,9 @@ Integration harness for Attestia, Cognate, RepoMesh and interlock, tested togeth
 
 5 parts, mostly JavaScript (7 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.
 
-## What changed since 2026-12-08 (011d1ad)
+## What changed since 2026-12-30 (e306865)
 
-- CI now also runs scripts/fetch-pins.mjs, tests/cross/ and tests/unit/pins.test.mjs.
-- .pins is now written by scripts/fetch-pins.mjs.
-- pins.json is now also read by scripts/fetch-pins.mjs and tests/unit/pins.test.mjs.
-- 3 files added and 5 changed content, across 4 parts.
+Nothing structural changed since 2026-12-30; 4 files changed content.
 
 ## What comes in
 
